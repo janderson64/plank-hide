@@ -1,0 +1,178 @@
+{%- liquid
+  capture interstitial_count
+    render 'collection-interstitial', collection: collection, menu: section.settings.menu, mode: 'count'
+  endcapture
+  assign interstitial_count = interstitial_count | strip | plus: 0
+-%}
+
+{%- if interstitial_count > 0 -%}
+  {%- style -%}
+    .ph-interstitial {
+      --ph-interstitial-gap: 2.8rem 1.6rem;
+    }
+
+    .ph-interstitial__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ph-interstitial-gap);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ph-interstitial__card {
+      display: flex;
+      flex-direction: column;
+      color: rgb(var(--color-foreground));
+      text-decoration: none;
+    }
+
+    .ph-interstitial__media {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: #e9e1d2;
+    }
+
+    .ph-interstitial__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .ph-interstitial__card:hover .ph-interstitial__image {
+      transform: scale(1.04);
+    }
+
+    .ph-interstitial__media--empty {
+      display: grid;
+      place-items: center;
+      background: #2c332f;
+      color: #efecec;
+    }
+
+    .ph-interstitial__monogram {
+      font-family: var(--font-heading-family);
+      font-size: 4.8rem;
+      line-height: 1;
+    }
+
+    .ph-interstitial__name {
+      margin: 1.2rem 0 0;
+      font-family: var(--font-heading-family);
+      font-weight: var(--font-heading-weight);
+      font-style: var(--font-heading-style);
+      font-size: clamp(1.6rem, 1.5vw, 2.2rem);
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    @media screen and (min-width: 750px) {
+      .ph-interstitial__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (min-width: 990px) {
+      .ph-interstitial__grid {
+        grid-template-columns: repeat(var(--ph-interstitial-columns, 5), minmax(0, 1fr));
+      }
+    }
+
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="ph-interstitial color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+    <div class="page-width">
+      {% render 'collection-interstitial',
+        collection: collection,
+        menu: section.settings.menu,
+        mode: 'grid',
+        columns: section.settings.columns_desktop
+      %}
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="page-width" style="padding: 2rem 0;">
+    <p>
+      This collection has no child links in
+      {{ section.settings.menu.title | default: 'the selected menu' }}.
+      Nest its subcategories under the matching menu item to show them here instead of products.
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.collection-interstitial.name",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.collection-interstitial.settings.menu.label",
+      "info": "t:sections.collection-interstitial.settings.menu.info",
+      "default": "shop-by-category"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 5,
+      "label": "t:sections.collection-interstitial.settings.columns_desktop.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection-interstitial.presets.name"
+    }
+  ]
+}
+{% endschema %}

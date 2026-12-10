@@ -1761,6 +1761,21 @@
     "main-cart-items": {
       "name": "Items"
     },
+    "collection-interstitial": {
+      "name": "Category grid",
+      "settings": {
+        "menu": {
+          "label": "Category menu",
+          "info": "When this collection is a menu item with nested links, those links replace the product grid. Match each item to its collection, the way Indoor contains Pool Tables."
+        },
+        "columns_desktop": {
+          "label": "Columns"
+        }
+      },
+      "presets": {
+        "name": "Category grid"
+      }
+    },
     "main-collection-banner": {
       "name": "Collection banner",
       "settings": {
@@ -1778,6 +1793,10 @@
     "main-collection-product-grid": {
       "name": "Product grid",
       "settings": {
+        "interstitial_menu": {
+          "label": "Category menu",
+          "info": "Use the same menu as the category grid. Product grids hide when that menu gives the collection child links."
+        },
         "products_per_page": {
           "label": "Products per page"
         },

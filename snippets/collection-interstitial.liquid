@@ -1,0 +1,87 @@
+{% doc %}
+  Finds the current collection in a menu and either prints how many child links it has
+  or renders those children as an interstitial category grid.
+
+  @param {object} collection - The collection currently being viewed.
+  @param {object} menu - The linklist whose nested links describe the category tree.
+  @param {string} mode - `count` prints the number of child links. `grid` renders the cards.
+  @param {number} [columns] - Desktop column count used by the grid. Defaults to 5.
+
+  @example
+  {% render 'collection-interstitial', collection: collection, menu: section.settings.menu, mode: 'grid', columns: 5 %}
+{% enddoc %}
+
+{%- liquid
+  assign matched_link = nil
+
+  if menu != blank and collection != blank
+    for link in menu.links
+      if link.url == collection.url or link.type == 'collection_link' and link.object.handle == collection.handle
+        assign matched_link = link
+      endif
+
+      for child_link in link.links
+        if child_link.url == collection.url or child_link.type == 'collection_link' and child_link.object.handle == collection.handle
+          assign matched_link = child_link
+        endif
+
+        for grandchild_link in child_link.links
+          if grandchild_link.url == collection.url or grandchild_link.type == 'collection_link' and grandchild_link.object.handle == collection.handle
+            assign matched_link = grandchild_link
+          endif
+        endfor
+      endfor
+    endfor
+  endif
+
+  assign child_links = nil
+  if matched_link != nil
+    assign child_links = matched_link.links
+  endif
+
+  assign child_count = 0
+  if child_links != nil
+    assign child_count = child_links.size
+  endif
+-%}
+
+{%- if mode == 'count' -%}
+  {{- child_count -}}
+{%- elsif child_count > 0 -%}
+  <ul
+    class="ph-interstitial__grid"
+    style="--ph-interstitial-columns: {{ columns | default: 5 }};"
+    role="list"
+  >
+    {%- for child_link in child_links -%}
+      {%- liquid
+        assign card_image = nil
+        if child_link.type == 'collection_link' and child_link.object.featured_image != blank
+          assign card_image = child_link.object.featured_image
+        endif
+        assign card_alt = child_link.title | escape
+      -%}
+      <li class="ph-interstitial__item">
+        <a class="ph-interstitial__card" href="{{ child_link.url }}">
+          <div class="ph-interstitial__media{% if card_image == nil %} ph-interstitial__media--empty{% endif %}">
+            {%- if card_image != nil -%}
+              {{
+                card_image
+                | image_url: width: 900
+                | image_tag:
+                  class: 'ph-interstitial__image',
+                  widths: '240, 360, 540, 720, 900',
+                  sizes: '(min-width: 990px) 18vw, 50vw',
+                  alt: card_alt,
+                  loading: 'lazy'
+              }}
+            {%- else -%}
+              <span class="ph-interstitial__monogram" aria-hidden="true">{{ child_link.title | slice: 0 }}</span>
+            {%- endif -%}
+          </div>
+          <h2 class="ph-interstitial__name">{{ child_link.title | escape }}</h2>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

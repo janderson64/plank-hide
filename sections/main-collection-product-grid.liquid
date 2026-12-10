@@ -109,6 +109,14 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  capture interstitial_count
+    render 'collection-interstitial', collection: collection, menu: section.settings.interstitial_menu, mode: 'count'
+  endcapture
+  assign interstitial_count = interstitial_count | strip | plus: 0
+-%}
+
+{%- if interstitial_count == 0 -%}
 <collection-component
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
   data-collection-id="{{ collection.id }}"
@@ -277,6 +285,7 @@
     {%- endif -%}
   </div>
 </collection-component>
+{%- endif -%}
 
 <script>
 if (!customElements.get('collection-layout-toggle')) {
@@ -334,6 +343,13 @@ if (!customElements.get('collection-layout-toggle')) {
   "name": "t:sections.main-collection-product-grid.name",
   "class": "section",
   "settings": [
+    {
+      "type": "link_list",
+      "id": "interstitial_menu",
+      "label": "t:sections.main-collection-product-grid.settings.interstitial_menu.label",
+      "info": "t:sections.main-collection-product-grid.settings.interstitial_menu.info",
+      "default": "shop-by-category"
+    },
     {
       "type": "range",
       "id": "products_per_page",
