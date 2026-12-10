@@ -71,7 +71,12 @@ class HeaderMenu extends DetailsDisclosure {
         this.scheduleClose(details);
       });
     }
-    details.querySelector(':scope > summary')?.addEventListener('click', (event) => {
+    const summary = details.querySelector(':scope > summary');
+    summary?.querySelector(':scope > a')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+    });
+    summary?.addEventListener('click', (event) => {
+      if (event.target.closest('a')) return;
       if (!this.desktopHoverEnabled() || event.detail === 0) return;
       if (details.matches(':hover') && details.hasAttribute('open')) event.preventDefault();
     });

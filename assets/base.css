@@ -2915,6 +2915,21 @@ details[open] > .header__menu-item .icon-caret {
   right: 0.8rem;
 }
 
+.header__menu-parent-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header__inline-menu > .list-menu > li > header-menu > details > .header__menu-item > .header__menu-parent-link::after {
+  content: '';
+  position: absolute;
+  inset: 0 2.7rem 0 0;
+}
+
+.header__inline-menu > .list-menu > li > header-menu > details > .header__menu-item > .icon-caret {
+  z-index: 1;
+}
+
 .header__submenu .icon-caret {
   flex-shrink: 0;
   margin-left: 1rem;
