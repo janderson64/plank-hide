@@ -2930,6 +2930,21 @@ details[open] > .header__menu-item .icon-caret {
   z-index: 1;
 }
 
+.header__inline-menu .header__submenu details > .header__menu-item > .header__menu-parent-link {
+  flex: 1 1 auto;
+}
+
+.header__inline-menu .header__submenu details > .header__menu-item > .header__menu-parent-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.header__inline-menu .header__submenu details > .header__menu-item > .icon-caret {
+  position: relative;
+  z-index: 1;
+}
+
 .header__submenu .icon-caret {
   flex-shrink: 0;
   margin-left: 1rem;

@@ -58,9 +58,17 @@
                       <details id="Details-HeaderSubMenu-{{ link.handle }}-{{ childlink.handle }}">
                         <summary
                           id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                          class="header__menu-item link link--text list-menu__item focus-inset caption-large"
+                          class="header__menu-item link link--text list-menu__item focus-inset caption-large{% if childlink.child_active or childlink.current %} list-menu__item--active{% endif %}"
                         >
-                          <span>{{ childlink.title | escape }}</span>
+                          <a
+                            href="{{ childlink.url }}"
+                            class="header__menu-parent-link"
+                            {% if childlink.current %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            <span>{{ childlink.title | escape }}</span>
+                          </a>
                           {{- 'icon-caret.svg' | inline_asset_content -}}
                         </summary>
                         <ul
