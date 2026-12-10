@@ -1,1 +1,57 @@
-{"sections":{"main-collection-banner":{"type":"main-collection-banner","settings":{"show_collection_description":true,"show_collection_image":false,"color_scheme":"scheme-1"}},"collection-interstitial":{"type":"collection-interstitial","settings":{"menu":"shop-by-category","columns_desktop":5,"color_scheme":"scheme-1","padding_top":12,"padding_bottom":48}},"main-collection-product-grid":{"type":"main-collection-product-grid","settings":{"interstitial_menu":"shop-by-category","products_per_page":12,"columns_desktop":2,"columns_mobile":"1","color_scheme":"scheme-1","image_ratio":"adapt","image_shape":"default","show_secondary_image":false,"show_vendor":false,"show_rating":false,"quick_add":"none","enable_filtering":true,"filter_type":"horizontal","enable_sorting":false,"padding_top":20,"padding_bottom":68}}},"order":["main-collection-banner","collection-interstitial","main-collection-product-grid"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-collection-banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "collection-interstitial": {
+      "type": "collection-interstitial",
+      "settings": {
+        "menu": "shop-by-category",
+        "columns_desktop": 5,
+        "color_scheme": "scheme-1",
+        "padding_top": 12,
+        "padding_bottom": 48
+      }
+    },
+    "main-collection-product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "interstitial_menu": "shop-by-category",
+        "products_per_page": 12,
+        "columns_desktop": 2,
+        "columns_mobile": "1",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": false,
+        "padding_top": 20,
+        "padding_bottom": 68
+      }
+    }
+  },
+  "order": [
+    "main-collection-banner",
+    "collection-interstitial",
+    "main-collection-product-grid"
+  ]
+}
